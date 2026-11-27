@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>CoffeeShare download bridge</title>
+<script>
+  let worker;
+  const pending = [];
+  window.onmessage = (event) => pending.push(event);
+
+  navigator.serviceWorker
+    .getRegistration("/")
+    .then((registration) =>
+      registration || navigator.serviceWorker.register("/sw.js", { scope: "/" }),
+    )
+    .then((registration) => {
+      worker = registration.active || registration.waiting || registration.installing;
+      const ready = () => {
+        window.onmessage = forward;
+        pending.splice(0).forEach(forward);
+        window.opener?.postMessage("StreamSaver::loadedPopup", "*");
+      };
+      if (worker.state === "activated") ready();
+      else worker.addEventListener("statechange", () => {
+        if (worker.state === "activated") ready();
+      });
+    });
+
+  function forward(event) {
+    if (!event.ports?.length || typeof event.data !== "object") return;
+    const data = { ...event.data };
+    data.origin = event.origin;
+    data.pathname = (data.pathname || `${Math.random()}/${data.filename}`).replace(/^\/+/, "");
+    data.url = `${location.origin}/${data.pathname}`;
+    worker.postMessage(data, [event.ports[0]]);
+  }
+</script>
