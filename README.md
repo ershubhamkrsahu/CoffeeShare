@@ -14,13 +14,34 @@ connection configuration and compatibility endpoints.
 - Responsive Bauhaus-inspired interface and light/dark themes
 - Optional TURN relay configuration for restrictive networks
 
-## Local development
+## Project structure
+
+```text
+src/
+├── app/                 Next.js pages and API route handlers
+│   ├── api/             ICE and session lifecycle endpoints
+│   ├── download/[slug]/ Receiver route
+│   └── reported/        Closed-session route
+├── components/          Reusable sender and receiver UI
+├── context/             Shared PeerJS lifecycle
+├── hooks/               Sender and receiver transfer pipelines
+└── lib/                 Crypto, protocol, encoding, and formatting
+
+public/                  Maintained public assets
+recovery/production-build/  Immutable artifacts recovered from Vercel
+scripts/                 Source and API contract validation
+docs/                    Recovery evidence and architecture notes
+```
+
+## Local development with Bun
 
 ```bash
-npm install
-npm run check
-npx vercel dev
+bun install
+bun run check
+bun run dev
 ```
+
+Create a production build with `bun run build`.
 
 Copy `.env.example` to `.env.local` if TURN credentials are available. The
 application falls back to public Google STUN servers without them.
@@ -29,9 +50,9 @@ application falls back to public Google STUN servers without them.
 
 The original GitHub account was unavailable. This repository was reconstructed
 from the owner's production Vercel deployment. Vercel retained compiled Next.js
-client assets but not the original Git source tree or source maps. The recovered
-production bundles are preserved under `public/_next`, while small compatible
-serverless functions restore the same-origin API contract.
+client assets but not the original Git source tree or source maps. The immutable
+production evidence is preserved under `recovery/production-build`; the
+deployable application is rebuilt as maintainable source under `src`.
 
 No environment secret is committed. The prior `METERED_TURN_API_KEY` could not
 be exported by Vercel and must be replaced if managed TURN service is required.
