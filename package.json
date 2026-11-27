@@ -1,0 +1,15 @@
+{
+  "name": "coffeeshare-recovered",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recovered CoffeeShare P2P file sharing deployment",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node scripts/check-recovery.mjs && node scripts/check-api.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "BSD-3-Clause"
+}
