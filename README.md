@@ -4,11 +4,9 @@ CoffeeShare lets people share files directly between browsers. The sender and
 receiver connect over WebRTC, so file contents do not pass through CoffeeShare
 servers or get stored in a cloud bucket.
 
-> **Recovery status:** This project was reconstructed from the CoffeeShare
-> production deployment on Vercel after its original GitHub account became
-> unavailable. The original compiled deployment is preserved under
-> [`recovery/production-build`](recovery/production-build) for reference. The
-> maintained application is the editable Next.js source under [`src`](src).
+> CoffeeShare was recovered and rebuilt from its Vercel production deployment
+> after the previous GitHub account was suspended. The maintained application
+> is the editable Next.js source under [`src`](src).
 
 ## How sharing works
 
@@ -30,11 +28,7 @@ and ICE configuration, but it does not receive file contents.
 - Optional transfer password and burn-after-reading mode
 - Transfer progress and receiver download flow
 - STUN by default, with optional TURN relay configuration
-- Responsive interface inspired by the recovered Bauhaus design
-
-The archived production build also contains the historical chat, call,
-collaborative game, and dashboard bundles. Those features are preserved as
-recovery evidence; they are not yet reimplemented in the editable source tree.
+- Responsive interface inspired by CoffeeShare's Bauhaus visual style
 
 ## Tech stack
 
@@ -73,10 +67,7 @@ TURN_USERNAME=your-username
 TURN_CREDENTIAL=your-secret
 ```
 
-The previous deployment used `METERED_TURN_API_KEY`, but Vercel did not allow
-that sensitive value to be exported during recovery. Create a fresh credential
-if you want to use that provider. Never commit `.env.local` or paste secrets
-into source files.
+Never commit `.env.local` or paste secrets into source files.
 
 ## Repository layout
 
@@ -92,9 +83,7 @@ src/
 └── lib/                 Encryption, protocol, encoding, and formatting
 
 public/                  Public images and static files
-recovery/production-build/  Captured production output for reference
 scripts/                 Source and API contract checks
-docs/                    Recovery notes and architecture records
 ```
 
 ## Security and privacy
@@ -102,9 +91,8 @@ docs/                    Recovery notes and architecture records
 - File bytes travel directly between peers; CoffeeShare does not upload them.
 - The encryption key is kept in the URL fragment, outside normal HTTP requests.
 - TURN credentials stay in server-side environment variables.
-- The recovery repository excludes local environment files and Vercel metadata.
-- The historical TURN API key was not recoverable and must be rotated or
-  replaced before using a managed TURN service.
+- Local environment files, Vercel metadata, and build output are excluded from
+  Git.
 
 ## License
 

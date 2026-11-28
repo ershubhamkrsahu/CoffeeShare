@@ -8,8 +8,3 @@ coverage/
 .DS_Store
 npm-debug.log*
 
-# Recovery working data and authenticated deployment metadata
-recovered/
-coffee-share-vercel-config/
-project.json
-README.txt
